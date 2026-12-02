@@ -24,6 +24,9 @@ class CookieClicker {
   async readall(cookieId) {
     return await this.client.xRange("stream:" + cookieId, "-", "+");
   }
+  async analytics(cookieId) {
+    return await this.client.get("Analytics:" + cookieId);
+  }
 }
 
 export { CookieClicker };

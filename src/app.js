@@ -24,6 +24,22 @@ app.get("/:cookieId", async (req, res) => {
   res.send(data);
 });
 
+app.get("/:cookieId/analytics", async (req, res) => {
+  const cookieId = req.params.cookieId;
+  const data = await clicker.analytics(cookieId);
+  if(data){
+    res.send({
+      "CPM" : data
+    });
+  }else{
+    res.status(404).send(
+      {
+        "error":"Analysis Pending"
+      }
+    )
+  }
+});
+
 app.listen(port, () => {
   console.log("The server is running on http://localhost:3000/");
 });
